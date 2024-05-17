@@ -5,8 +5,6 @@
 Demo code for the course "Building a REST API with Python 3" on [Pluralsight](https://www.pluralsight.com).
 
 There's a commit for each module in the course, as well as a tag:
-
-
 - [Module 2: Getting Started](https://github.com/codesensei-courses/python_3_rest_api/releases/tag/project-start)
 - [Module 3: Creating a datamodel](https://github.com/codesensei-courses/python_3_rest_api/releases/tag/datamodel-start)
 - [Module 3 (end): Created database models, added .env](https://github.com/codesensei-courses/python_3_rest_api/releases/tag/datamodel-end)
@@ -15,6 +13,12 @@ There's a commit for each module in the course, as well as a tag:
 - [Module 5: Exercise: Parsing Frontmatter](https://github.com/codesensei-courses/python_3_rest_api/releases/tag/files-parse)
 - [Module 5 (end): Fixed the final unit test](https://github.com/codesensei-courses/python_3_rest_api/releases/tag/course-end)
 
+# TODOs
+
+- Continue from [this video](https://app.pluralsight.com/ilx/video-courses/clips/40095d9d-177f-48ef-a7f2-fc253c98dff3)
+
+# Database
+Database is currently a PostgreSQL database called _events.db_. I already created the tables in events.db using [this file](https://raw.githubusercontent.com/codesensei-courses/python_3_rest_api/bb66db9a57b8c2281f62d20cb9cb5c952427cc87/database.ddl)
 
 # Setup instructions
 
