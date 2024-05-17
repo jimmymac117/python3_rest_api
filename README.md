@@ -1,4 +1,7 @@
 # Building a REST API with Python 3
+> This is my version of [this repo](https://github.com/codesensei-courses/python_3_rest_api). This includes comments
+> and changes that I did during this project
+
 Demo code for the course "Building a REST API with Python 3" on [Pluralsight](https://www.pluralsight.com).
 
 There's a commit for each module in the course, as well as a tag:
