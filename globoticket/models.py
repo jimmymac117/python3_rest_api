@@ -61,11 +61,11 @@ class DBEvent(Base):
         )
 
 
-# temporary, for testing
+# # temporary, for testing
 # session = SessionLocal()
-
-# scalars turn the sqlalchemy results from the sql query into actual
-# dbcategory python objects
+#
+# # scalars turn the sqlalchemy results from the sql query into actual
+# # dbcategory python objects
 # results = session.execute(select(DBCategory)).scalars()
 # print("\n".join(category.name for category in results))
 

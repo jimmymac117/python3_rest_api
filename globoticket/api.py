@@ -12,6 +12,7 @@ from fastapi import Depends, FastAPI, HTTPException
 from sqlalchemy.orm import Session
 from starlette.staticfiles import StaticFiles
 
+from globoticket.crud import get_all_dbevents, get_dbevent
 from globoticket.databse import SessionLocal
 from globoticket.models import DBEvent
 from globoticket.schemas import Event
@@ -52,10 +53,21 @@ def get_event(id: int, db: Annotated[Session, Depends(get_session)]) -> DBEvent:
     """
     Retrieve a single event
     """
-    event = db.get(DBEvent, id)
+    event = get_dbevent(id, db)
     if event is None:
         raise HTTPException(status_code=404, detail=f"No product found with id {id}")
     return event
+
+
+# Order matters here. If we put this above get_event() then
+# this will always get called even if the client passes in an ID
+@app.get("/events", response_model=list[Event])
+def get_events(db: Annotated[Session, Depends(get_session)]) -> list[DBEvent]:
+    """
+    Retrieve a list of events
+    """
+    events = get_all_dbevents(db)
+    return events
 
 
 # We want to serve static files from the file system directly and mount the
