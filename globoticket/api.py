@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from starlette.staticfiles import StaticFiles
 
 from globoticket.crud import get_all_dbevents, get_dbevent
-from globoticket.databse import SessionLocal
+from globoticket.database import SessionLocal
 from globoticket.models import DBEvent
 from globoticket.schemas import Event
 
