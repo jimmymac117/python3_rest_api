@@ -36,5 +36,25 @@ def test_get_event_404(_):
         get_event(id=0, db=None)
 
 
-# todo continue from Integration Testing with TestClient
-# https://app.pluralsight.com/course-player?clipId=8134ab65-78a1-49c8-92c4-19d229873d7b
+# this is an integration test, where the function we're testing is run in the
+# context of FastAPI which will do real DB calls to a test database
+# client points to a fixture named client that we defined in conftest.py
+def test_client_get_event_1(client):
+    """Call get_event using the client, retrieving event 1"""
+
+    # TestClient will send a request to FastAPI, which will call our function,
+    # inject the DB, etc..
+    response = client.get("/events/1")
+    assert response.status_code == 200
+    assert response.json() == {
+        "date": "2024-05-01",
+        "id": 1,
+        "price": "5.5000000000",
+        "product_code": "123456",
+    }
+
+
+def test_client_get_event_404(client):
+    """Call get_event with a non-existent ID"""
+    response = client.get("/events/1987")
+    assert response.status_code == 404
