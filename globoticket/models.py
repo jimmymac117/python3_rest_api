@@ -8,8 +8,11 @@ from sqlalchemy.orm import (
     Mapped,
     declarative_base,
     mapped_column,
+    reconstructor,
     relationship,
 )
+
+from globoticket.frontmatter import get_frontmatter
 
 Base: DeclarativeBase = declarative_base()
 
@@ -59,6 +62,19 @@ class DBEvent(Base):
             f"{self.id}: {self.product_code: 10} "
             f"{self.category.name: 10} {self.date} ${self.price}"
         )
+
+    # tells sqlalchemy to run this function whenever it reads an object
+    #   from the database
+    @reconstructor
+    def _get_frontmatter(self):
+        # get the dict with data from the corresponding frontmatter file
+        frontmatter = get_frontmatter(self.product_code)
+        for k, v in frontmatter.items():
+            # if the db entry does not have an attribute with that name yet
+            # this does NOT override any entry currently in the DB, like price
+            if not hasattr(self, k):
+                # set an attribute
+                setattr(self, k, v)
 
 
 # # temporary, for testing

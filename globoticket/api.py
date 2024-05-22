@@ -48,6 +48,7 @@ def get_session() -> Session:
 #   It's specified in the response_model because it's an instruction for FastAPI about
 #   the data to send back to the client. FastAPI will use the model from DBEvent and
 #   create a JSON object that conforms to the Event schema.
+# This api is also mentioned in details.html
 @app.get("/events/{id}", response_model=Event)
 def get_event(id: int, db: Annotated[Session, Depends(get_session)]) -> DBEvent:
     """
@@ -61,6 +62,7 @@ def get_event(id: int, db: Annotated[Session, Depends(get_session)]) -> DBEvent:
 
 # Order matters here. If we put this above get_event() then
 # this will always get called even if the client passes in an ID
+# this API is also mentioned in catalog.html
 @app.get("/events", response_model=list[Event])
 def get_events(db: Annotated[Session, Depends(get_session)]) -> list[DBEvent]:
     """

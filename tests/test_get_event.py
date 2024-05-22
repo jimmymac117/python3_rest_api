@@ -36,12 +36,11 @@ def test_get_event_404(_):
         get_event(id=0, db=None)
 
 
-# this is an integration test, where the function we're testing is run in the
-# context of FastAPI which will do real DB calls to a test database
-# client points to a fixture named client that we defined in conftest.py
+# This is an integration test, where the function we're testing is ran in the
+#   context of FastAPI which will do real DB calls to a test database
+# The client points to a fixture named 'client' that we defined in conftest.py
 def test_client_get_event_1(client):
     """Call get_event using the client, retrieving event 1"""
-
     # TestClient will send a request to FastAPI, which will call our function,
     # inject the DB, etc.
     response = client.get("/events/1")
@@ -51,6 +50,10 @@ def test_client_get_event_1(client):
         "id": 1,
         "price": "5.5000000000",
         "product_code": "123456",
+        "artist": "Two Story Zori",
+        "content": "An awesome band!",
+        "image": "tsz.png",
+        "name": "Ready to Rock!",
     }
 
 

@@ -1,6 +1,8 @@
 # conftest.py has a special meaning for pytest.
 # This will be executed before all of the tests and we can use it to setup fixtures
 from datetime import date
+from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 import sqlalchemy
@@ -61,3 +63,20 @@ def client():
     # requests.
     yield TestClient(app)
     del app.dependency_overrides[get_session]
+
+
+# This fixture replaces the value at FRONTMATTER_DIRECTORY with the
+#   directory of the test files.
+# autouse=True means that this fixture will run automatically without any
+#   unit test having to explicitly request it
+# scope=session means that it will run only once for the entire testing
+#   session.
+@pytest.fixture(autouse=True, scope="session")
+def test_frontmatter():
+    """Override the location of frontmatter files."""
+    # this encapsulates all the unit tests that will run inside this block
+    with patch(
+        "globoticket.frontmatter.FRONTMATTER_DIRECTORY",
+        new=Path(__file__).parent / "product_info",
+    ):
+        yield

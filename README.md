@@ -16,7 +16,7 @@ There's a commit for each module in the course, as well as a tag:
 
 # TODOs
 
-- Continue from [this video](https://app.pluralsight.com/ilx/video-courses/clips/40095d9d-177f-48ef-a7f2-fc253c98dff3)
+- Build APIs to add events and categories
 
 # Links and References
 - [SQLAlchemy - PostgreSQL setup for psycopg2](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html#module-sqlalchemy.dialects.postgresql.psycopg2)
